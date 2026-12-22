@@ -4,7 +4,7 @@ Reference numbers from the canonical run. **Numerical drift of ±10–15% is nor
 
 Reference hardware class: 2× UMA workstations, 121 GiB unified memory each, single Gen5 NVMe (~5–7 GB/s class), RoCE QSFP fabric (~109 Gb/sec sustained, ~2 µs RTT), Linux ARM64 kernel 6.x.
 
-**Pillar 1 references are SUSTAINED (post-SLC), not burst.** A 180s × 256 GiB working set crosses the SLC cache (~442 GB on Samsung 9100 PRO), so the headline reference 0.5–0.8 GB/s for 1 MiB writes is sustained-TLC-bound — what you actually get for any workload that writes more than the SLC cache. Earlier transient observations of 2.20 GB/s in this lab's history were burst-SLC-aided and are NOT representative of sustained operation.
+**Pillar 1 references are SUSTAINED (post-SLC), not burst.** A 180s × 256 GiB working set crosses the SLC cache (~442 GB on the drive under test), so the headline reference 0.5–0.8 GB/s for 1 MiB writes is sustained-TLC-bound — what you actually get for any workload that writes more than the SLC cache. Earlier transient observations of 2.20 GB/s in this lab's history were burst-SLC-aided and are NOT representative of sustained operation.
 
 Validated baselines (this lab, post-180s sustained):
 

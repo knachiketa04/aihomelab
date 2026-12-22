@@ -1,6 +1,6 @@
 # Storage Touch Points in AI Training, with One DGX Spark as the Worked Example
 
-**Date:** 2026-05-04 · **Node:** spark01 · **Drive:** Samsung 9100 PRO OEM (MZALC4T0HBL1-00B07), Gen5 x4, 4 TB · **Container:** `nvcr.io/nvidia/nemo-automodel:26.02` · **Recipe:** `examples/llm_finetune/qwen/qwen3_8b_squad_spark.yaml`
+**Date:** 2026-05-04 · **Node:** spark01 · **Drive:** 4 TB Gen5 x4 NVMe (model in the [FIO baseline](../../data-prep/spark-nvme-fio-baseline/spark-nvme-fio-baseline.md)) · **Container:** `nvcr.io/nvidia/nemo-automodel:26.02` · **Recipe:** `examples/llm_finetune/qwen/qwen3_8b_squad_spark.yaml`
 
 > **What we asked:** where does storage actually matter in an AI training workload, and can a single small UMA workstation surface architectural findings that transfer to larger infrastructure? Measured on DGX Spark UMA, single-node, ARM64 Ubuntu, with the specific software versions above. See [artifacts/scope-and-caveats.md](../../scope-and-caveats.md) for what bounds how this generalizes.
 

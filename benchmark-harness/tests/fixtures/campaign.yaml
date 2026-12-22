@@ -2,7 +2,7 @@ name: smoke-test
 description: Minimal campaign used by unit tests; not for real benchmarking.
 cluster:
   nodes:
-    - { name: spark01, ssh: sparks@192.168.20.21 }
+    - { name: spark01, ssh: user@spark01 }
 targets:
   - name: spark01-tmp
     node: spark01

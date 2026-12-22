@@ -7,10 +7,10 @@ I use this checklist after powering on the DGX Spark nodes and before running ex
 Run from the workstation:
 
 ```bash
-ping -c 3 192.168.20.21
-ping -c 3 192.168.20.22
-ssh sparks@192.168.20.21
-ssh sparks@192.168.20.22
+ping -c 3 <node1-mgmt-ip>
+ping -c 3 <node2-mgmt-ip>
+ssh user@<node1-mgmt-ip>
+ssh user@<node2-mgmt-ip>
 ```
 
 Expected hostnames:
@@ -41,14 +41,14 @@ ip addr show enp1s0f0np0
 From `spark01`:
 
 ```bash
-ping -c 5 192.168.20.22
+ping -c 5 <node2-mgmt-ip>
 ping -c 5 169.254.10.122
 ```
 
 From `spark02`:
 
 ```bash
-ping -c 5 192.168.20.21
+ping -c 5 <node1-mgmt-ip>
 ping -c 5 169.254.188.115
 ```
 

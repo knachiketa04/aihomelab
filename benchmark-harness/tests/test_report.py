@@ -110,7 +110,7 @@ def test_render_report_uses_vendor_spec_when_campaign_available(tmp_path, monkey
     camp = tmp_path / "campaign.yaml"
     camp.write_text(
         "name: vendor-spec-test\n"
-        "cluster: { nodes: [{ name: spark01, ssh: sparks@x }] }\n"
+        "cluster: { nodes: [{ name: spark01, ssh: user@x }] }\n"
         "targets:\n"
         "  - { name: t, node: spark01, path: /tmp/x, kind: local-nvme, capacity_gib: 100 }\n"
         "vendor_spec:\n"

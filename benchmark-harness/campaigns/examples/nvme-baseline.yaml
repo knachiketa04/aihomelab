@@ -18,12 +18,12 @@ targets:
     path: /home/<user>/bench-harness/      # any directory on the local NVMe with ≥ 2.2 TiB free
     kind: local-nvme
     capacity_gib: 3700
-    notes: Samsung 9100 PRO Gen5 x4
+    notes: 4 TB NVMe, Gen5 x4
 
 # Optional: vendor reference numbers, surfaced as "% of spec" columns in
-# the report. Defaults below match the Samsung 9100 PRO 4 TB datasheet.
+# the report. Defaults below match the datasheet of the drive under test.
 vendor_spec:
-  label: Samsung 9100 PRO 4 TB (Gen5 x4)
+  label: 4 TB NVMe (Gen5 x4)
   seqwrite_mbps: 13400
   seqread_mbps: 14800
   randread_iops: 2200000

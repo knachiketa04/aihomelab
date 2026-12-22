@@ -28,8 +28,13 @@
 
 set -uo pipefail
 
-NODE1_SSH="${NODE1_SSH:-sparks@192.168.20.21}"
-NODE2_SSH="${NODE2_SSH:-sparks@192.168.20.22}"
+# Real addresses live in a gitignored file next to this script (see cluster.local.env.example).
+_LOCAL_ENV="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/cluster.local.env"
+# shellcheck disable=SC1090
+[ -f "$_LOCAL_ENV" ] && . "$_LOCAL_ENV"
+
+NODE1_SSH="${NODE1_SSH:-user@spark01}"
+NODE2_SSH="${NODE2_SSH:-user@spark02}"
 
 # MGS NID — spark01 over the QSFP RDMA fabric. Both clients mount via this.
 MGS_NID="${MGS_NID:-169.254.188.115@o2ib}"

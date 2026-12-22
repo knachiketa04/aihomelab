@@ -17,7 +17,7 @@ from harness.config import FioGlobal, FioJob, FioScenarioSpec, Node, StorageTarg
 from harness.runners.base import RunContext
 from harness.runners.fio import FioRunner, render_fio_config
 
-NODE = Node(name="spark01", ssh="sparks@192.168.20.21")
+NODE = Node(name="spark01", ssh="user@spark01")
 TARGET = StorageTarget(
     name="spark01-nvme",
     node="spark01",

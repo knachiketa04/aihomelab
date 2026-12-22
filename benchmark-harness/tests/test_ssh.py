@@ -16,7 +16,7 @@ from harness.ssh import (
     run_remote_sudo,
 )
 
-NODE = Node(name="spark01", ssh="sparks@192.168.20.21")
+NODE = Node(name="spark01", ssh="user@spark01")
 TARGET = StorageTarget(
     name="spark01-nvme",
     node="spark01",
