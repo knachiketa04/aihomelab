@@ -2,7 +2,7 @@
 
 Reference numbers from running this kit on the AIHomeLab Spark NVMe.
 
-**Hardware:** SAMSUNG MZALC4T0HBL1-00B07 (OEM Samsung 9100 PRO), Gen5 x4, 4 TB, firmware NXHB202Q. Host: NVIDIA DGX Spark, kernel 6.17.0-1014-nvidia, FIO 3.36, sysstat 12.6.1.
+**Hardware:** the drive under test (model in the [artifact header](../spark-nvme-fio-baseline.md)), Gen5 x4, 4 TB, firmware NXHB202Q. Host: NVIDIA DGX Spark, kernel 6.17.0-1014-nvidia, FIO 3.36, sysstat 12.6.1.
 
 If your drive is similar (Gen5 x4, TLC NAND, 4 TB consumer or OEM), expect numbers within ±10% per job. Larger gaps point to a different drive class, thermal throttling, NUMA / PCIe-traversal differences, or firmware divergence.
 

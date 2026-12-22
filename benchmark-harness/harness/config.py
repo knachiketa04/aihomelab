@@ -108,7 +108,7 @@ class Node(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: str
-    ssh: str  # e.g. "sparks@192.168.20.21"
+    ssh: str  # e.g. "user@spark01"
 
 
 class Cluster(BaseModel):

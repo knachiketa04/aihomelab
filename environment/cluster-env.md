@@ -20,7 +20,7 @@ flowchart TB
 
     subgraph NODES[" "]
       direction LR
-      subgraph S1["spark01 — 192.168.20.21"]
+      subgraph S1["spark01"]
         direction TB
         G1["GB10 GPU<br/>UMA · driver 580.142 · CUDA 13.0"]:::compute
         D1["Docker 29.2.1<br/>+ NVIDIA Container Toolkit 1.19.0"]:::container
@@ -29,7 +29,7 @@ flowchart TB
         D1 -- "read / write" --- N1
       end
 
-      subgraph S2["spark02 — 192.168.20.22"]
+      subgraph S2["spark02"]
         direction TB
         G2["GB10 GPU<br/>UMA · driver 580.142 · CUDA 13.0"]:::compute
         D2["Docker 29.2.1<br/>+ NVIDIA Container Toolkit 1.19.0"]:::container
@@ -39,7 +39,7 @@ flowchart TB
       end
     end
 
-    MGMT["Management LAN · 192.168.20.0/24<br/>SSH · ~1.2 ms RTT"]:::fabric
+    MGMT["Management LAN<br/>SSH · ~1.2 ms RTT"]:::fabric
     QSFP["QSFP RoCE fabric · 169.254.0.0/16<br/>enp1s0f0np0 · ~0.8 ms RTT"]:::fabric
 
     %% same-side links first so dagre routes them cleanly
@@ -71,8 +71,8 @@ To re-render after editing: `npx -y @mermaid-js/mermaid-cli -i <input.mmd> -o cl
 | Property | Node 1 — `spark01` | Node 2 — `spark02` |
 |----------|-------------------|-------------------|
 | **Hostname** | `spark01` | `spark02` |
-| **SSH user** | `sparks` | `sparks` |
-| **SSH IP** | `192.168.20.21` | `192.168.20.22` |
+| **SSH user** | `<user>` | `<user>` |
+| **SSH IP** | `<node1-mgmt-ip>` | `<node2-mgmt-ip>` |
 | **QSFP interface** | `enp1s0f0np0` ✅ Up | `enp1s0f0np0` ✅ Up |
 | **QSFP IP** | `169.254.188.115` | `169.254.10.122` |
 | **GPU** | NVIDIA GB10 (Blackwell) | NVIDIA GB10 (Blackwell) |
@@ -88,9 +88,9 @@ To re-render after editing: `npx -y @mermaid-js/mermaid-cli -i <input.mmd> -o cl
 ## Network Details
 
 ### Management network
-- Subnet: `192.168.20.0/24`
-- Node 1 → `enP7s7 @ 192.168.20.21`
-- Node 2 → `enP7s7 @ 192.168.20.22`
+- Subnet: `<mgmt-subnet>/24`
+- Node 1 → `enP7s7 @ <node1-mgmt-ip>`
+- Node 2 → `enP7s7 @ <node2-mgmt-ip>`
 
 ### High-speed inter-node link (QSFP/RoCE)
 - Interface: `enp1s0f0np0` (Up on both nodes)
@@ -102,9 +102,9 @@ To re-render after editing: `npx -y @mermaid-js/mermaid-cli -i <input.mmd> -o cl
 
 ```
 lo             127.0.0.1/8
-enP7s7         192.168.20.21/24    ← management / SSH
+enP7s7         <node1-mgmt-ip>/24    ← management / SSH
 enp1s0f0np0    169.254.188.115/16  ← QSFP high-speed (Up) ✅
-wlP9s9         192.168.10.169/24   ← WiFi
+wlP9s9         <wifi-ip>/24   ← WiFi
 docker0        172.17.0.1/16       ← Docker bridge
 ```
 
@@ -112,9 +112,9 @@ docker0        172.17.0.1/16       ← Docker bridge
 
 ```
 lo             127.0.0.1/8
-enP7s7         192.168.20.22/24    ← management / SSH
+enP7s7         <node2-mgmt-ip>/24    ← management / SSH
 enp1s0f0np0    169.254.10.122/16   ← QSFP high-speed (Up) ✅
-wlP9s9         192.168.10.185/24   ← WiFi
+wlP9s9         <wifi-ip>/24   ← WiFi
 docker0        172.17.0.1/16       ← Docker bridge
 ```
 
@@ -165,11 +165,11 @@ roceP2p1s0f1  port 1 ==> enP2p1s0f1np1 (Down)
 
 ```bash
 # ── Node 1 ──────────────────────────────────────────────
-NODE1_SSH="sparks@192.168.20.21"
+NODE1_SSH="user@<node1-mgmt-ip>"
 NODE1_QSFP_IP="169.254.188.115"
 
 # ── Node 2 ──────────────────────────────────────────────
-NODE2_SSH="sparks@192.168.20.22"
+NODE2_SSH="user@<node2-mgmt-ip>"
 NODE2_QSFP_IP="169.254.10.122"
 
 # ── Shared ──────────────────────────────────────────────

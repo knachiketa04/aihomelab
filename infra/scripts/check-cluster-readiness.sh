@@ -14,10 +14,15 @@
 
 set -euo pipefail
 
-NODE1_SSH="${NODE1_SSH:-sparks@192.168.20.21}"
-NODE2_SSH="${NODE2_SSH:-sparks@192.168.20.22}"
-NODE1_MGMT_IP="${NODE1_MGMT_IP:-192.168.20.21}"
-NODE2_MGMT_IP="${NODE2_MGMT_IP:-192.168.20.22}"
+# Real addresses live in a gitignored file next to this script (see cluster.local.env.example).
+_LOCAL_ENV="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/cluster.local.env"
+# shellcheck disable=SC1090
+[ -f "$_LOCAL_ENV" ] && . "$_LOCAL_ENV"
+
+NODE1_SSH="${NODE1_SSH:-user@spark01}"
+NODE2_SSH="${NODE2_SSH:-user@spark02}"
+NODE1_MGMT_IP="${NODE1_MGMT_IP:-spark01}"
+NODE2_MGMT_IP="${NODE2_MGMT_IP:-spark02}"
 NODE1_QSFP_IP="${NODE1_QSFP_IP:-169.254.188.115}"
 NODE2_QSFP_IP="${NODE2_QSFP_IP:-169.254.10.122}"
 MN_IF_NAME="${MN_IF_NAME:-enp1s0f0np0}"

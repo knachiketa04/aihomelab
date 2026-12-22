@@ -14,6 +14,9 @@ secrets/
 *service-account*.json
 application_default_credentials.json
 
+# Real lab addresses for the infra scripts (see cluster.local.env.example)
+cluster.local.env
+
 # Cloud and tool credentials
 .config/gcloud/
 .aws/

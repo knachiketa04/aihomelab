@@ -107,7 +107,7 @@ description: 8-job sweep against the local NVMe.
 
 cluster:
   nodes:
-    - { name: spark01, ssh: kumar@192.168.20.21 }
+    - { name: spark01, ssh: user@spark01 }
 
 targets:
   - name: spark01-nvme
@@ -117,7 +117,7 @@ targets:
     capacity_gib: 3700
 
 vendor_spec:                                        # for "% of spec" columns
-  label: Samsung 9100 PRO 4 TB (Gen5 x4)
+  label: 4 TB NVMe (Gen5 x4)
   seqwrite_mbps: 13400
   seqread_mbps: 14800
   randread_iops: 2200000
